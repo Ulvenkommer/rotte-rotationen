@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="da" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#14161a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Rotte">
+<title>Rotte-rotationen</title>
+<style>
+:root{--bg:#f4f5f7;--card:#ffffff;--fg:#15171c;--muted:#5d6470;--line:#dde1e7;--acc:#e8590c;--acc-fg:#ffffff;--ok:#2b8a3e;--ok-bg:#e6f4ea;--chip:#eef0f3}
+@media (prefers-color-scheme: dark){:root{--bg:#14161a;--card:#1e2127;--fg:#f1f3f5;--muted:#9aa3ae;--line:#2f343c;--acc:#ff7a2f;--acc-fg:#14161a;--ok:#51cf66;--ok-bg:#1f3326;--chip:#2a2e35}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+header{position:sticky;inset-block-start:0;z-index:5;background:var(--bg);padding:calc(env(safe-area-inset-top) + 12px) 16px 10px;border-block-end:1px solid var(--line)}
+h1{margin:0;font-size:1.35rem;letter-spacing:.02em}
+h1 span{color:var(--acc)}
+.sub{color:var(--muted);font-size:.85rem;margin:2px 0 0}
+main{padding:14px 16px 120px;max-width:640px;margin-inline:auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-block-end:12px}
+.next{border-color:var(--acc)}
+.label{font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{font:inherit;color:inherit;cursor:pointer}
+.pas{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:start;min-height:84px}
+.pas b{display:block;font-size:1.1rem}
+.pas small{color:var(--muted)}
+.pas.is-next{border:2px solid var(--acc)}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--chip);color:var(--muted);margin-block-start:6px}
+.tag.acc{background:var(--acc);color:var(--acc-fg)}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:14px;font-weight:700;background:var(--acc);color:var(--acc-fg)}
+.btn.ghost{background:var(--chip);color:var(--fg)}
+.row{display:flex;gap:10px;align-items:center}
+.row > *{flex:1}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-block-end:10px;overflow:hidden}
+.ex.done{border-color:var(--ok);background:var(--ok-bg)}
+.ex-head{display:flex;gap:12px;align-items:flex-start;padding:12px}
+.check{flex:0 0 34px;height:34px;border-radius:50%;border:2px solid var(--line);background:transparent;display:grid;place-items:center;font-size:1.1rem;font-weight:800;color:transparent}
+.ex.done .check{background:var(--ok);border-color:var(--ok);color:#fff}
+.ex-title{flex:1;min-width:0}
+.ex-title b{display:block}
+.ex-title .rx{color:var(--acc);font-weight:700;font-size:.95rem}
+.ex.done .ex-title b{text-decoration:line-through;text-decoration-thickness:2px}
+.more{background:none;border:0;color:var(--muted);font-size:.8rem;padding:4px 0 0;text-decoration:underline}
+.cue{padding:0 12px 10px 58px;color:var(--muted);font-size:.88rem}
+.cue[hidden]{display:none}
+.sets{display:flex;flex-wrap:wrap;gap:8px;padding:0 12px 12px 58px}
+.set{display:flex;flex-direction:column;align-items:center;gap:4px}
+.set button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);font-weight:700}
+.set button.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.set input{width:64px;padding:4px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit;font-size:.8rem;text-align:center}
+.progress{height:8px;border-radius:99px;background:var(--chip);overflow:hidden;margin-block-start:8px}
+.progress i{display:block;height:100%;background:var(--ok);width:0;transition:width .25s}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 14px;font-size:.9rem}
+.seg button.on{background:var(--acc);border-color:var(--acc);color:var(--acc-fg);font-weight:700}
+.note{font-size:.88rem;color:var(--muted);margin:0}
+.section-h{margin:18px 0 8px;font-size:1rem}
+.hist{list-style:none;margin:0;padding:0}
+.hist li{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-block-end:1px solid var(--line);font-size:.92rem}
+.hist li:last-child{border:0}
+.hist span{color:var(--muted)}
+.bar{position:fixed;inset-inline:0;inset-block-end:0;background:var(--bg);border-block-start:1px solid var(--line);padding:10px 16px calc(env(safe-area-inset-bottom) + 10px)}
+.bar .row{max-width:640px;margin-inline:auto}
+.rules p{margin:0 0 8px;font-size:.9rem}
+details summary{cursor:pointer;font-weight:700}
+.warn{color:var(--muted);font-size:.8rem;text-align:center;margin-block-start:16px}
+</style>
+</head>
+<body>
+<header>
+  <h1>ROTTE-<span>ROTATIONEN</span></h1>
+  <p class="sub" id="sub">5-dages split · 3 pas · A/B</p>
+</header>
+<main id="app"></main>
+<div class="bar" id="bar" hidden></div>
+<script>
+(function(){
+var P = {
+ "BT-A":{navn:"Bryst & triceps",type:"A · TUNG",info:"Pause 2–3 min på øvelse 1–3, 60–90 sek på resten. Ca. 60 min inkl. opvarmning.",ex:[
+  ["Bænkpres","4 × 5–6","Skulderblade samlet, fødderne i gulvet. Stangen ned til nederste bryst, pres op over skuldrene."],
+  ["Skrå håndvægtspres","3 × 8","Bænk i 30–45°. Sænk kontrolleret til brystniveau, pres op og let ind mod midten."],
+  ["Dips med vægt","3 × 6–8","Læn overkroppen let frem for mere bryst. Ned til overarmen er vandret, pres helt op."],
+  ["Cable crossover","3 × 12","Trisserne i top, let fremadlæn og let bøjede albuer. Træk hænderne ned og ind i en bue og klem brystet."],
+  ["Smal bænkpres","3 × 6–8","Greb i skulderbredde, albuerne tæt ind langs kroppen. Stangen ned mod nederste bryst."],
+  ["Overhead triceps ext., stang el. kabel","3 × 10–12","EZ-stang over hovedet, albuerne peger op og står stille. Sænk stangen bag hovedet og stræk helt ud."]]},
+ "RB-A":{navn:"Ryg & biceps",type:"A · TUNG",info:"Pause 2–3 min på øvelse 1–3, 60–90 sek på resten. Ca. 60 min inkl. opvarmning.",ex:[
+  ["Dødløft / rack pulls","3 × 5","Stangen over midtfoden, neutral ryg. Pres gulvet væk og før hoften frem, stå helt op."],
+  ["Pullups med vægt","4 × 6","Start fra strakte arme. Træk brystet op mod stangen, albuerne ned mod lommerne."],
+  ["Roning med stang (underhåndsgreb)","3 × 8","Overkrop ca. 45° frem, neutral ryg. Træk stangen ind mod navlen og klem skulderbladene."],
+  ["Rear delt-roning, stang el. face pulls","3 × 12–15","Overkroppen næsten vandret, bredt greb. Træk stangen op mod brystet med albuerne ud til siden."],
+  ["Curl med stang","3 × 6–8","Albuerne ind til siden, ingen sving. Langsomt ned med fuldt stræk i bunden."],
+  ["Hammer curls","3 × 10","Neutralt greb med tommelfingeren op. Skiftevis eller samtidig, kontrolleret."]]},
+ "BS-A":{navn:"Ben & skuldre",type:"A · TUNG",info:"Pause 2–3 min på øvelse 1–4, 60 sek på resten. Side raises og læg kan køres som supersæt.",ex:[
+  ["Squat","4 × 5","Stangen på øvre ryg, spænd maven. Ned til hoften er under knæet, pres op gennem hele foden."],
+  ["Rumænsk dødløft","3 × 8","Bløde knæ, skub hoften bagud. Stangen tæt langs benene ned til strækket i baglårene."],
+  ["Benpres","3 × 10","Fødderne i hoftebredde midt på pladen. Ned til ca. 90° i knæet uden at halebenet løfter sig."],
+  ["Militærpres, siddende el. stående","4 × 6","Ryggen mod ryglænet, spænd maven. Pres stangen lige op fra øverste bryst til strakte arme."],
+  ["Side raises","4 × 12–15","Let bøj i albuen. Løft ud til siden til skulderhøjde og led med albuerne."],
+  ["Stående læg","4 × 12","Stang på ryggen eller i maskine. Fuldt stræk i bunden med et sekunds pause, så højt op på tæerne som muligt."]]},
+ "BT-B":{navn:"Bryst & triceps",type:"B · VOLUMEN",info:"Pause 60–90 sek. Sidste sæt på maskiner og kabler må gerne gå til failure.",ex:[
+  ["Skrå bænkpres (stang/Smith)","4 × 8","Stangen ned til øverste del af brystet. Hold albuerne lidt under skulderhøjde."],
+  ["Brystpres i maskine","3 × 10–12","Sæde så håndtagene er i brysthøjde. Pres frem uden at låse albuerne, langsomt tilbage."],
+  ["Håndvægtsflyes – drop set","3 × 15","Let bøjede albuer i låst vinkel. Sænk armene i en bue til strækket i brystet, før dem op og sammen. Kan også tages i pec deck."],
+  ["Skull crushers (EZ-stang)","3 × 10","Overarmene stille og let skrå bagud. Sænk stangen mod panden, stræk helt ud."],
+  ["Triceps pushdown, reb","3 × 12–15","Albuerne låst ind til siden. Pres ned og spred rebet i bunden."],
+  ["Ét-arms overhead ext.","2 × 12","Rank ryg, albuen peger lige op og står stille. Sænk håndvægten bag hovedet og stræk helt ud."]]},
+ "RB-B":{navn:"Ryg & biceps",type:"B · VOLUMEN",info:"Pause 60–90 sek. Fokus på at mærke musklen arbejde, ikke på vægten.",ex:[
+  ["T-bar roning","4 × 10","Overkrop ca. 45° frem, neutral ryg. Træk vægten op mod brystet og klem skulderbladene. Kan også tages brystunderstøttet."],
+  ["Lat pulldown, smalt greb","3 × 10–12","Læn dig en anelse bagud. Træk håndtaget til øverste bryst, albuerne ned og ind."],
+  ["Siddende kabelroning","3 × 10","Rank ryg og let bøjede knæ. Træk håndtaget ind mod maven og klem skulderbladene uden at svinge."],
+  ["Straight arm pulldown","3 × 12–15","Strakte arme med let bøj i albuen. Pres stangen ned i en bue til lårene."],
+  ["Skråbænkscurl","3 × 10","Bænk i 45–60°, armene hænger lodret. Curl skiftevis op uden at albuerne flytter sig frem."],
+  ["Preacher curl","3 × 12–15","Overarmen hviler fladt på puden. Stræk næsten helt ud i bunden, ingen hop."]]},
+ "BS-B":{navn:"Ben & skuldre",type:"B · VOLUMEN",info:"Pause 60–90 sek. Leg curl og leg extension køres som supersæt.",ex:[
+  ["Front squat el. hack squat","4 × 8","Albuerne højt, stangen hviler på forreste skulder. Overkroppen oprejst hele vejen."],
+  ["Bulgarian split squat","3 × 10 pr. ben","Bagerste fod på bænken, stang eller håndvægte. Sænk dig lodret ned og pres op gennem forreste hæl."],
+  ["Leg curl, siddende – supersæt","3 × 12","Puden lige over hælen. Curl helt ned og tilbage, langsomt op igen."],
+  ["Leg extension – supersæt","3 × 15","Knæet flugter maskinens akse. Stræk helt ud og klem forlårene et sekund."],
+  ["Siddende håndvægtspres","3 × 10","Ryggen mod ryglænet. Fra skulderhøjde og op over hovedet uden at låse albuerne."],
+  ["Upright row, kabel","3 × 12–15","Bredt greb, stangen tæt på kroppen. Træk op til brysthøjde med albuerne højere end hænderne."],
+  ["Rear delt flyes, kabel","3 × 15","Sid foroverbøjet. Før armene ud til siden til skulderhøjde og klem bagskuldrene."]]}
+};
+var MAVE = {
+ 1:[["Liggende benløft el. hængende","3 × 12–15","Hold fast i bænken bag hovedet. Løft benene til lodret og sænk langsomt uden at svaje i lænden."],
+    ["Kabel-crunch, siddende","3 × 12–15","Rebet bag hovedet, hoften står stille. Rul overkroppen frem og ned, albuerne mod knæene."],
+    ["Rollouts med stang el. ab wheel","3 × 8–12","Knæene på en måtte. Spænd mave og baller og rul så langt frem, du kan holde ryggen neutral."]],
+ 2:[["Cross body crunch","3 × 12 pr. side","Lig på ryggen med hænderne ved hovedet. Før albuen mod modsatte knæ og skift side."],
+    ["Sideplanke","3 × 30–45 sek pr. side","Albuen under skulderen og kroppen i én lige linje. Pres hoften op og hold."],
+    ["Sidebøjning med håndvægt","3 × 12 pr. side","Tung håndvægt i én hånd, stå oprejst. Bøj til siden og træk dig op igen med den modsatte side af maven."]]
+};
+var ORDER = ["BT-A","RB-A","BS-A","BT-B","RB-B","BS-B"];
+var KEY = "rotte-rotationen-v1";
+
+var mem = {};
+var store = {
+  get:function(){ try{ var v = window.localStorage.getItem(KEY); return v ? JSON.parse(v) : null; }catch(e){ return mem[KEY] || null; } },
+  set:function(o){ try{ window.localStorage.setItem(KEY, JSON.stringify(o)); }catch(e){ mem[KEY] = o; } }
+};
+var S = store.get() || {history:[], active:null, lastLog:{}};
+if(!S.lastLog) S.lastLog = {};
+function save(){ store.set(S); }
+
+function setsOf(rx){ var m = /^(\d+)/.exec(rx); return m ? parseInt(m[1],10) : 3; }
+function nextPas(){
+  if(!S.history.length) return "BT-A";
+  var last = S.history[S.history.length-1].pas;
+  return ORDER[(ORDER.indexOf(last)+1) % ORDER.length];
+}
+function maveSuggestion(){
+  // hver anden træningsdag; blokke skiftevis
+  var h = S.history, lastMave = null, hadMaveLast = h.length ? !!h[h.length-1].mave : false;
+  for(var i=h.length-1;i>=0;i--){ if(h[i].mave){ lastMave = h[i].mave; break; } }
+  var today = hadMaveLast ? 0 : (lastMave === 1 ? 2 : 1);
+  return today;
+}
+function fmtDate(iso){ var d = new Date(iso); return d.toLocaleDateString("da-DK",{weekday:"short",day:"numeric",month:"short"}); }
+function el(tag, cls, txt){ var e = document.createElement(tag); if(cls) e.className = cls; if(txt != null) e.textContent = txt; return e; }
+
+var app = document.getElementById("app"), bar = document.getElementById("bar"), sub = document.getElementById("sub");
+
+function startPas(code){
+  var ex = P[code].ex.map(function(x){ return {n:x[0], rx:x[1], cue:x[2], sets:new Array(setsOf(x[1])).fill(false), log:new Array(setsOf(x[1])).fill("")}; });
+  S.active = {pas:code, start:new Date().toISOString(), mave:maveSuggestion(), ex:ex, maveEx:{}};
+  save(); render();
+}
+function maveList(){
+  var a = S.active; if(!a.mave) return [];
+  var k = "b"+a.mave;
+  if(!a.maveEx[k]) a.maveEx[k] = MAVE[a.mave].map(function(x){ return {n:x[0], rx:x[1], cue:x[2], sets:new Array(setsOf(x[1])).fill(false), log:new Array(setsOf(x[1])).fill("")}; });
+  return a.maveEx[k];
+}
+function counts(){
+  var all = S.active.ex.concat(maveList()), done = 0;
+  all.forEach(function(e){ if(e.sets.every(Boolean)) done++; });
+  return {done:done, total:all.length};
+}
+
+function renderHome(){
+  sub.textContent = "5-dages split · 3 pas · A/B";
+  bar.hidden = true;
+  var nx = nextPas();
+  var c = el("div","card next");
+  c.appendChild(el("p","label","Næste i rotationen"));
+  var t = el("div","row");
+  var info = el("div"); info.appendChild(el("b",null,nx+" · "+P[nx].navn)); info.appendChild(document.createElement("br"));
+  var ms = maveSuggestion();
+  info.appendChild(el("small",null,P[nx].type + (ms ? " · + Mave blok "+ms : "")));
+  t.appendChild(info);
+  c.appendChild(t);
+  var go = el("button","btn","Start "+nx); go.style.marginBlockStart = "12px";
+  go.addEventListener("click", function(){ startPas(nx); });
+  c.appendChild(go);
+  app.appendChild(c);
+
+  app.appendChild(el("h2","section-h","Eller vælg dagens pas"));
+  var g = el("div","grid");
+  ORDER.forEach(function(code){
+    var b = el("button","pas"+(code===nx?" is-next":""));
+    b.appendChild(el("b",null,code));
+    b.appendChild(el("small",null,P[code].navn));
+    b.appendChild(document.createElement("br"));
+    b.appendChild(el("span","tag"+(code===nx?" acc":""), code===nx ? "Næste" : P[code].type));
+    b.addEventListener("click", function(){ startPas(code); });
+    g.appendChild(b);
+  });
+  app.appendChild(g);
+
+  app.appendChild(el("h2","section-h","Seneste pas"));
+  var hc = el("div","card");
+  if(!S.history.length){ hc.appendChild(el("p","note","Ingen pas endnu. Første pas i rækken er BT-A.")); }
+  else{
+    var ul = el("ul","hist");
+    S.history.slice(-10).reverse().forEach(function(h){
+      var li = el("li");
+      li.appendChild(el("b",null,h.pas + (h.mave ? " + Mave "+h.mave : "")));
+      li.appendChild(el("span",null,fmtDate(h.date)+" · "+h.done+"/"+h.total));
+      ul.appendChild(li);
+    });
+    hc.appendChild(ul);
+    var n = S.history.length;
+    hc.appendChild(el("p","note","I alt "+n+" pas gennemført. Deload hver 5.–6. uge."));
+  }
+  app.appendChild(hc);
+
+  var r = el("details","card rules");
+  r.appendChild(el("summary",null,"Spillereglerne"));
+  [["Opvarmning (5–8 min)","Let kardio, derefter 2–3 opvarmningssæt med stigende vægt på første øvelse."],
+   ["A = tung · B = volumen","A-pas: få reps, lange pauser og fokus på tal. B-pas: flere reps, korte pauser og fokus på pump og kontrol."],
+   ["Progression","Når du rammer toppen af rep-intervallet i alle sæt: +2,5 kg på overkrop, +5 kg på ben næste gang."],
+   ["Intensitet","Stop arbejdssæt 1–2 reps før failure på de tunge løft. Isolationsøvelser må gerne gå til failure i sidste sæt."],
+   ["Deload hver 5.–6. uge","Samme øvelser og vægte, men halvt så mange sæt."],
+   ["Mave hver anden træningsdag","Sidst i passet, 8–10 min. Skift mellem Blok 1 (lige mave) og Blok 2 (skrå mave og sider). 45 sek pause."],
+   ["Skift øvelser hver 6.–8. uge","Hold de store løft, varier resten."]].forEach(function(x){
+     var p = el("p"); p.appendChild(el("b",null,x[0]+": ")); p.appendChild(document.createTextNode(x[1])); r.appendChild(p);
+  });
+  app.appendChild(r);
+
+  if(S.history.length){
+    var reset = el("button","btn ghost","Nulstil al historik");
+    reset.addEventListener("click", function(){ if(confirm("Slet al historik og start forfra med BT-A?")){ S = {history:[],active:null,lastLog:{}}; save(); render(); } });
+    app.appendChild(reset);
+  }
+}
+
+function exCard(e, key){
+  var done = e.sets.every(Boolean);
+  var card = el("div","ex"+(done?" done":""));
+  var head = el("div","ex-head");
+  var chk = el("button","check","✓"); chk.setAttribute("aria-label","Marker "+e.n+" som færdig");
+  chk.addEventListener("click", function(){ var v = !e.sets.every(Boolean); e.sets = e.sets.map(function(){ return v; }); save(); render(); });
+  head.appendChild(chk);
+  var tt = el("div","ex-title");
+  tt.appendChild(el("b",null,e.n));
+  tt.appendChild(el("span","rx",e.rx));
+  var prev = S.lastLog[key];
+  if(prev){ tt.appendChild(el("div","note","Sidst: "+prev)); }
+  var cue = el("div","cue",e.cue); cue.hidden = true;
+  var more = el("button","more","Vis teknik");
+  more.addEventListener("click", function(){ cue.hidden = !cue.hidden; more.textContent = cue.hidden ? "Vis teknik" : "Skjul teknik"; });
+  tt.appendChild(more);
+  head.appendChild(tt);
+  card.appendChild(head);
+  card.appendChild(cue);
+  var sets = el("div","sets");
+  e.sets.forEach(function(on, i){
+    var w = el("div","set");
+    var b = el("button", on ? "on" : "", String(i+1)); b.setAttribute("aria-label","Sæt "+(i+1));
+    b.addEventListener("click", function(){ e.sets[i] = !e.sets[i]; save(); render(); });
+    var inp = el("input"); inp.placeholder = "kg×reps"; inp.value = e.log[i] || ""; inp.inputMode = "text";
+    inp.addEventListener("change", function(){ e.log[i] = inp.value.trim(); save(); });
+    w.appendChild(b); w.appendChild(inp); sets.appendChild(w);
+  });
+  card.appendChild(sets);
+  return card;
+}
+
+function renderActive(){
+  var a = S.active, p = P[a.pas];
+  sub.textContent = a.pas+" · "+p.navn+" · "+p.type;
+  var top = el("div","card");
+  top.appendChild(el("p","label","Dagens pas"));
+  top.appendChild(el("b",null,a.pas+" · "+p.navn));
+  top.appendChild(el("p","note",p.info));
+  var c = counts();
+  var pr = el("div","progress"); var bi = el("i"); bi.style.width = (c.total ? Math.round(c.done/c.total*100) : 0)+"%"; pr.appendChild(bi);
+  top.appendChild(pr);
+  top.appendChild(el("p","note",c.done+" af "+c.total+" øvelser klaret"));
+  app.appendChild(top);
+
+  a.ex.forEach(function(e){ app.appendChild(exCard(e, a.pas+"|"+e.n)); });
+
+  var mc = el("div","card");
+  mc.appendChild(el("p","label","Mave i dag?"));
+  var seg = el("div","seg");
+  [[0,"Ingen"],[1,"Blok 1 · lige mave"],[2,"Blok 2 · skrå/sider"]].forEach(function(o){
+    var b = el("button", a.mave===o[0] ? "on" : "", o[1]);
+    b.addEventListener("click", function(){ a.mave = o[0]; save(); render(); });
+    seg.appendChild(b);
+  });
+  mc.appendChild(seg);
+  mc.appendChild(el("p","note","8–10 min sidst i passet. 45 sek pause."));
+  mc.style.marginBlockStart = "18px";
+  app.appendChild(mc);
+  maveList().forEach(function(e){ app.appendChild(exCard(e, "MAVE|"+e.n)); });
+
+  bar.hidden = false;
+  bar.textContent = "";
+  var row = el("div","row");
+  var cancel = el("button","btn ghost","Annuller");
+  cancel.addEventListener("click", function(){ if(confirm("Annuller dagens pas? Afkrydsninger slettes.")){ S.active = null; save(); render(); } });
+  var fin = el("button","btn","Afslut pas");
+  fin.addEventListener("click", function(){
+    var cc = counts();
+    if(cc.done < cc.total && !confirm("Du har "+(cc.total-cc.done)+" øvelse(r) tilbage. Afslut alligevel?")) return;
+    a.ex.concat(maveList()).forEach(function(e){
+      var l = e.log.filter(Boolean).join(", ");
+      if(l) S.lastLog[(a.ex.indexOf(e)>=0 ? a.pas : "MAVE")+"|"+e.n] = l;
+    });
+    S.history.push({pas:a.pas, date:a.start, mave:a.mave, done:cc.done, total:cc.total});
+    S.active = null; save(); render(); window.scrollTo(0,0);
+  });
+  row.appendChild(cancel); row.appendChild(fin);
+  bar.appendChild(row);
+}
+
+function render(){
+  app.textContent = "";
+  if(S.active) renderActive(); else renderHome();
+}
+render();
+})();
+</script>
+</body>
+</html>
